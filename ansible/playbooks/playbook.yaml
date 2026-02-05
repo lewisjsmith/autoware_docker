@@ -1,0 +1,24 @@
+- name: Installation
+
+  # May need to be declared
+  hosts: localhost
+
+  # Change to true? May need to prompt user
+  become: false 
+  
+  # Tests needed to check whether they are already installed, or setup prerequisites?
+
+  # # Set tasks as roles in available, include roles good for conditionals 
+  # tasks:
+  # - name: Install Docker engine
+  #   include_role: 
+  #     name: docker_engine
+
+  roles:
+    - docker_engine
+    - container_setup
+
+
+
+
+    # - name: Pull ubuntu 22.04

@@ -1,0 +1,16 @@
+  - name: Pull Ubuntu:22.04 image 
+    community.docker.docker_image_pull:
+      name: ubuntu:22.04    
+
+  - name: Create Docker volume
+    community.docker.docker_volume:
+      name: autoware_volume
+
+  - name: Mount volume and run the container
+    community.docker.docker_container:
+      name: autoware_container
+      image: ubuntu:22.04
+      volumes: 
+      - source: autoware_volume
+        target: /mounted_volume
+        type: volume

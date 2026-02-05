@@ -1,0 +1,10 @@
+- name: Install Docker engine
+  become: true
+  ansible.bultin.apt:
+    name: 
+      - docker-ce 
+      - docker-ce-cli
+      - containerd.io 
+      - docker-buildx-plugin 
+      - docker-compose-plugin 
+
