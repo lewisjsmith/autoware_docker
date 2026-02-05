@@ -1,3 +1,9 @@
+  # MOVE TO SEPARATE ROLE 
+  - name: Install python module (requests)
+    ansible.builtin.pip:
+      name: requests
+      state: present
+  
   - name: Pull Ubuntu:22.04 image 
     community.docker.docker_image_pull:
       name: ubuntu:22.04    
@@ -11,6 +17,8 @@
       name: autoware_container
       image: ubuntu:22.04
       volumes: 
-      - source: autoware_volume
-        target: /mounted_volume
-        type: volume
+      - "autoware_volume:/data"
+      # DEBUG START
+      command: sleep infinity
+      tty: true
+      interactive: true
